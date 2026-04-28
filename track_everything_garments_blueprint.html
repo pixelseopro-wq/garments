@@ -1,0 +1,720 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.bp{padding:1.5rem 0}
+.section{margin-bottom:2rem}
+.sec-title{font-size:13px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.card.accent-teal{border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.accent-purple{border-left:3px solid #534AB7;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.accent-blue{border-left:3px solid #185FA5;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.accent-amber{border-left:3px solid #BA7517;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.accent-coral{border-left:3px solid #993C1D;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.accent-pink{border-left:3px solid #993556;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card.accent-green{border-left:3px solid #3B6D11;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.4rem}
+.card-body{font-size:11px;color:var(--color-text-secondary);line-height:1.6}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px;margin:2px 2px 0 0}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-coral{background:#FAECE7;color:#712B13}
+.badge-pink{background:#FBEAF0;color:#72243E}
+.badge-green{background:#EAF3DE;color:#27500A}
+.badge-gray{background:#F1EFE8;color:#444441}
+.badge-red{background:#FCEBEB;color:#791F1F}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:.75rem}
+.flow-step{font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.flow-arrow{font-size:12px;color:var(--color-text-tertiary)}
+.schema-table{width:100%;border-collapse:collapse;font-size:11px}
+.schema-table th{text-align:left;padding:5px 8px;color:var(--color-text-secondary);font-weight:500;border-bottom:0.5px solid var(--color-border-tertiary)}
+.schema-table td{padding:4px 8px;color:var(--color-text-primary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.schema-table tr:last-child td{border-bottom:none}
+.pk{color:#185FA5;font-weight:500}
+.fk{color:#993C1D}
+.type{color:var(--color-text-tertiary);font-style:italic}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pricing-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;text-align:center}
+.pricing-card.featured{border:2px solid #185FA5}
+.price-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:.3rem}
+.price-amount{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.price-period{font-size:11px;color:var(--color-text-secondary)}
+.price-features{text-align:left;margin-top:.75rem;font-size:11px;color:var(--color-text-secondary);line-height:1.8}
+.tech-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.tech-row:last-child{border-bottom:none}
+.tech-label{color:var(--color-text-secondary);min-width:110px;font-size:11px}
+.tech-val{color:var(--color-text-primary);font-weight:500}
+.module-header{display:flex;align-items:center;gap:8px;margin-bottom:.75rem}
+.module-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.module-name{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.module-sub{font-size:11px;color:var(--color-text-secondary)}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:5px;margin-top:.5rem}
+.field-item{font-size:10px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:3px 7px;color:var(--color-text-secondary)}
+.field-item.required{color:var(--color-text-primary);font-weight:500}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
+.order-type-row{display:flex;gap:8px;margin-bottom:.75rem}
+.ot-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:4px}
+.ot-ready{background:#E1F5EE;color:#085041}
+.ot-ordinary{background:#EEEDFE;color:#3C3489}
+.website-page{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.website-page-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:.25rem}
+.website-page-desc{font-size:11px;color:var(--color-text-secondary)}
+</style>
+<div class="bp">
+
+<div class="section">
+  <div class="sec-title">Track Everything — Garments Management SaaS · Full Product Blueprint</div>
+  <div class="flow">
+    <span class="flow-step badge-teal" style="background:#E1F5EE;color:#085041">Fabrics</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step badge-purple" style="background:#EEEDFE;color:#3C3489">Masters Setup</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step badge-blue" style="background:#E6F1FB;color:#0C447C">Production</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step badge-amber" style="background:#FAEEDA;color:#633806">QC Check</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step badge-coral" style="background:#FAECE7;color:#712B13">Assignment & Delivery</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step badge-pink" style="background:#FBEAF0;color:#72243E">Sales / POS</span>
+  </div>
+  <div class="order-type-row">
+    <span style="font-size:11px;color:var(--color-text-secondary);line-height:24px">Order types (global across all modules):</span>
+    <span class="ot-badge ot-ready">Readymade</span>
+    <span class="ot-badge ot-ordinary">Ordinary / Custom</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MODULE 1: FABRICS -->
+<div class="section">
+  <div class="module-header">
+    <div class="module-icon" style="background:#E1F5EE">🧵</div>
+    <div>
+      <div class="module-name">Module 1 — Fabric Management</div>
+      <div class="module-sub">Track every roll of fabric from supplier to production floor</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card accent-teal">
+      <div class="card-title">Fabric Record (core fields)</div>
+      <div class="field-grid">
+        <span class="field-item required">Fabric Name</span>
+        <span class="field-item required">Fabric Code</span>
+        <span class="field-item required">Sub Name</span>
+        <span class="field-item required">Sub Code</span>
+        <span class="field-item required">Category</span>
+        <span class="field-item required">Sub Category</span>
+        <span class="field-item required">Color</span>
+        <span class="field-item required">Sub Color</span>
+        <span class="field-item required">Supplier Name</span>
+        <span class="field-item required">Supplier Code</span>
+        <span class="field-item required">Date (purchase)</span>
+        <span class="field-item required">Received Date</span>
+        <span class="field-item">Note / More Info</span>
+        <span class="field-item">Order Type</span>
+      </div>
+    </div>
+    <div class="card accent-teal">
+      <div class="card-title">Issue Tracking</div>
+      <div class="field-grid">
+        <span class="field-item required">Has Issue? (Y/N)</span>
+        <span class="field-item required">Issue Qty (yards)</span>
+        <span class="field-item required">Issue Description</span>
+        <span class="field-item">Issue Date</span>
+        <span class="field-item">Issue Status</span>
+        <span class="field-item">Resolved Date</span>
+      </div>
+      <div class="card-body" style="margin-top:.5rem">If has_issue = true → show issue qty + description fields</div>
+    </div>
+    <div class="card accent-teal">
+      <div class="card-title">Inventory State</div>
+      <div class="field-grid">
+        <span class="field-item required">Total Qty (yards)</span>
+        <span class="field-item required">Available Qty</span>
+        <span class="field-item">In Production Qty</span>
+        <span class="field-item">Issued / Defect Qty</span>
+        <span class="field-item">Unit (yards/meters)</span>
+      </div>
+      <div class="card-body" style="margin-top:.5rem">Auto-calculated from production assignments</div>
+    </div>
+    <div class="card accent-teal">
+      <div class="card-title">Search & Filter</div>
+      <div class="card-body">Search by fabric code, name, supplier, color, category. Universal search bar across all modules.</div>
+      <div style="margin-top:.5rem">
+        <span class="badge badge-teal">Fabric search</span>
+        <span class="badge badge-teal">Supplier filter</span>
+        <span class="badge badge-teal">Date range</span>
+        <span class="badge badge-teal">Issue filter</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MODULE 2: MASTERS SETUP -->
+<div class="section">
+  <div class="module-header">
+    <div class="module-icon" style="background:#EEEDFE">👥</div>
+    <div>
+      <div class="module-name">Module 2 — Masters Setup</div>
+      <div class="module-sub">Create all people and product references used across the system</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card accent-purple">
+      <div class="card-title">Staff</div>
+      <div class="field-grid">
+        <span class="field-item required">Staff Name</span>
+        <span class="field-item required">Staff Code</span>
+        <span class="field-item">Phone</span>
+        <span class="field-item">Joining Date</span>
+        <span class="field-item">Status</span>
+      </div>
+    </div>
+    <div class="card accent-purple">
+      <div class="card-title">Cutting Master</div>
+      <div class="field-grid">
+        <span class="field-item required">Cutter Name</span>
+        <span class="field-item required">Cutter Code</span>
+        <span class="field-item">Phone</span>
+        <span class="field-item">Status</span>
+      </div>
+    </div>
+    <div class="card accent-purple">
+      <div class="card-title">Tailor (Dorji)</div>
+      <div class="field-grid">
+        <span class="field-item required">Tailor Name</span>
+        <span class="field-item required">Tailor Code</span>
+        <span class="field-item">Phone</span>
+        <span class="field-item">Status</span>
+      </div>
+    </div>
+    <div class="card accent-purple">
+      <div class="card-title">Product Creation</div>
+      <div class="field-grid">
+        <span class="field-item required">Product Name</span>
+        <span class="field-item required">Product Code</span>
+        <span class="field-item required">Category</span>
+        <span class="field-item">Barcode</span>
+        <span class="field-item">Size options</span>
+        <span class="field-item">Order Type</span>
+      </div>
+      <div class="card-body" style="margin-top:.4rem">e.g. Pant, Shirt, Jacket, etc.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MODULE 3: PRODUCTION -->
+<div class="section">
+  <div class="module-header">
+    <div class="module-icon" style="background:#E6F1FB">🏭</div>
+    <div>
+      <div class="module-name">Module 3 — Production Tracking</div>
+      <div class="module-sub">Full lifecycle: fabric → cutting → tailoring → output. Readymade & Ordinary both tracked.</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card accent-blue">
+      <div class="card-title">Production Order (header)</div>
+      <div class="field-grid">
+        <span class="field-item required">Order Type</span>
+        <span class="field-item required">Fabric Code</span>
+        <span class="field-item required">Fabric Sub Code</span>
+        <span class="field-item required">Fabric Name</span>
+        <span class="field-item required">Category</span>
+        <span class="field-item required">Sub Category</span>
+        <span class="field-item required">Color</span>
+        <span class="field-item required">Total Fabric Qty</span>
+        <span class="field-item required">Product(s)</span>
+        <span class="field-item required">Created Date</span>
+        <span class="field-item required">Created Time</span>
+      </div>
+    </div>
+    <div class="card accent-blue">
+      <div class="card-title">Cutting Assignment</div>
+      <div class="field-grid">
+        <span class="field-item required">Cutting Master</span>
+        <span class="field-item required">Qty Assigned</span>
+        <span class="field-item required">Assigned Date</span>
+        <span class="field-item required">Assigned Time</span>
+        <span class="field-item">Target Pieces</span>
+        <span class="field-item">Completed Qty</span>
+        <span class="field-item">Completed Date</span>
+      </div>
+    </div>
+    <div class="card accent-blue">
+      <div class="card-title">Tailor / Staff Assignment</div>
+      <div class="field-grid">
+        <span class="field-item required">Staff / Tailor</span>
+        <span class="field-item required">Qty Assigned</span>
+        <span class="field-item required">Assigned Date</span>
+        <span class="field-item required">Assigned Time</span>
+        <span class="field-item required">Target Pieces</span>
+        <span class="field-item required">Product Type</span>
+        <span class="field-item">Expected Delivery</span>
+        <span class="field-item">Actual Delivery Date</span>
+        <span class="field-item">Delivered Qty</span>
+        <span class="field-item">Delivery Status</span>
+      </div>
+    </div>
+    <div class="card accent-blue">
+      <div class="card-title">Product Output Tracking</div>
+      <div class="field-grid">
+        <span class="field-item required">Product Name</span>
+        <span class="field-item required">Target Pieces</span>
+        <span class="field-item required">Produced Pieces</span>
+        <span class="field-item">Defect Pieces</span>
+        <span class="field-item">Net Output</span>
+        <span class="field-item">Per-staff breakdown</span>
+      </div>
+      <div class="card-body" style="margin-top:.4rem">Track how many pieces of each product (pant, shirt…) each staff delivers</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MODULE 4: QC -->
+<div class="section">
+  <div class="module-header">
+    <div class="module-icon" style="background:#FAEEDA">✅</div>
+    <div>
+      <div class="module-name">Module 4 — QC Check</div>
+      <div class="module-sub">Quality control per batch, per staff, per product</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card accent-amber">
+      <div class="card-title">QC Session</div>
+      <div class="field-grid">
+        <span class="field-item required">Fabric Name & Code</span>
+        <span class="field-item required">Category</span>
+        <span class="field-item required">Product</span>
+        <span class="field-item required">Order Type</span>
+        <span class="field-item required">QC Start Date</span>
+        <span class="field-item required">QC Start Time</span>
+        <span class="field-item required">QC Checker (Staff)</span>
+        <span class="field-item required">Pieces to Check</span>
+      </div>
+    </div>
+    <div class="card accent-amber">
+      <div class="card-title">Per-staff QC Record</div>
+      <div class="field-grid">
+        <span class="field-item required">Staff / Tailor</span>
+        <span class="field-item required">Pieces Checked</span>
+        <span class="field-item required">Pass Qty</span>
+        <span class="field-item required">Fail / Reject Qty</span>
+        <span class="field-item">Fail Reason</span>
+        <span class="field-item">Rework Required?</span>
+      </div>
+    </div>
+    <div class="card accent-amber">
+      <div class="card-title">QC Completion</div>
+      <div class="field-grid">
+        <span class="field-item required">Complete Date</span>
+        <span class="field-item required">Complete Time</span>
+        <span class="field-item required">Total Pass</span>
+        <span class="field-item required">Total Fail</span>
+        <span class="field-item required">Status</span>
+        <span class="field-item">QC Notes</span>
+      </div>
+      <div class="card-body" style="margin-top:.4rem">Status auto-updates to "QC Passed" when complete. Notification sent.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MODULE 5: ASSIGNMENT & DELIVERY -->
+<div class="section">
+  <div class="module-header">
+    <div class="module-icon" style="background:#FAECE7">📦</div>
+    <div>
+      <div class="module-name">Module 5 — Assignment & Delivery</div>
+      <div class="module-sub">Deliver to schools, institutions, clients — with alerts</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card accent-coral">
+      <div class="card-title">Delivery Order</div>
+      <div class="field-grid">
+        <span class="field-item required">Client / School Name</span>
+        <span class="field-item required">Institution Code</span>
+        <span class="field-item required">Order Type</span>
+        <span class="field-item required">Product(s)</span>
+        <span class="field-item required">Qty per Product</span>
+        <span class="field-item required">Fabric Code</span>
+        <span class="field-item required">Fabric Category</span>
+        <span class="field-item required">Delivery Date</span>
+        <span class="field-item required">Delivery Time</span>
+        <span class="field-item">Contact Person</span>
+        <span class="field-item">Address</span>
+        <span class="field-item">Notes</span>
+      </div>
+    </div>
+    <div class="card accent-coral">
+      <div class="card-title">Alert System</div>
+      <div class="card-body">
+        Delivery due in 3 days → orange alert<br>
+        Delivery due today → red alert<br>
+        Overdue → critical alert + notification<br><br>
+        Alerts shown on dashboard + email/SMS
+      </div>
+      <div style="margin-top:.5rem">
+        <span class="badge badge-amber">3-day warning</span>
+        <span class="badge badge-red">Overdue</span>
+        <span class="badge badge-green">Delivered</span>
+      </div>
+    </div>
+    <div class="card accent-coral">
+      <div class="card-title">Delivery Status</div>
+      <div class="field-grid">
+        <span class="field-item required">Status</span>
+        <span class="field-item">Actual Delivery Date</span>
+        <span class="field-item">Received By</span>
+        <span class="field-item">Delivery Note</span>
+      </div>
+      <div style="margin-top:.5rem">
+        <span class="badge badge-gray">Pending</span>
+        <span class="badge badge-amber">In Transit</span>
+        <span class="badge badge-green">Delivered</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MODULE 6: SALES / POS -->
+<div class="section">
+  <div class="module-header">
+    <div class="module-icon" style="background:#FBEAF0">🛒</div>
+    <div>
+      <div class="module-name">Module 6 — Sales / POS</div>
+      <div class="module-sub">Full point-of-sale with inventory, barcode, daily reports</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card accent-pink">
+      <div class="card-title">Inventory & Product</div>
+      <div class="field-grid">
+        <span class="field-item required">Product Name</span>
+        <span class="field-item required">Product Code</span>
+        <span class="field-item required">Barcode</span>
+        <span class="field-item required">Category</span>
+        <span class="field-item required">Stock Qty</span>
+        <span class="field-item required">Sale Price</span>
+        <span class="field-item required">Cost Price</span>
+        <span class="field-item">Size / Variant</span>
+        <span class="field-item">Order Type</span>
+        <span class="field-item">Low stock alert</span>
+      </div>
+    </div>
+    <div class="card accent-pink">
+      <div class="card-title">POS / Sale Transaction</div>
+      <div class="field-grid">
+        <span class="field-item required">Barcode Scan</span>
+        <span class="field-item required">Product (auto-fill)</span>
+        <span class="field-item required">Qty</span>
+        <span class="field-item required">Unit Price</span>
+        <span class="field-item required">Discount</span>
+        <span class="field-item required">Total Amount</span>
+        <span class="field-item required">Payment Method</span>
+        <span class="field-item required">Sale Date & Time</span>
+        <span class="field-item">Customer Name</span>
+        <span class="field-item">Invoice / Receipt</span>
+      </div>
+    </div>
+    <div class="card accent-pink">
+      <div class="card-title">Daily Summary & Reports</div>
+      <div class="field-grid">
+        <span class="field-item required">Total Sales Today</span>
+        <span class="field-item required">Total Revenue</span>
+        <span class="field-item required">Total Cost</span>
+        <span class="field-item required">Gross Profit</span>
+        <span class="field-item">Units Sold</span>
+        <span class="field-item">Top Products</span>
+        <span class="field-item">Date-range filter</span>
+        <span class="field-item">Export (PDF/Excel)</span>
+      </div>
+    </div>
+    <div class="card accent-pink">
+      <div class="card-title">Barcode System</div>
+      <div class="card-body">
+        Generate barcodes from product creation.<br>
+        Print barcode labels.<br>
+        Scan at POS to auto-fill product.<br>
+        Works with USB / camera scanner.
+      </div>
+      <div style="margin-top:.5rem">
+        <span class="badge badge-pink">Generate</span>
+        <span class="badge badge-pink">Print label</span>
+        <span class="badge badge-pink">Scan at POS</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- DATABASE SCHEMA -->
+<div class="section">
+  <div class="sec-title">Core Database Tables (Supabase / PostgreSQL)</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:.5rem">fabrics</div>
+      <table class="schema-table">
+        <tr><th>Column</th><th>Type</th><th>Note</th></tr>
+        <tr><td class="pk">id</td><td class="type">uuid PK</td><td></td></tr>
+        <tr><td>tenant_id</td><td class="type">uuid FK</td><td class="fk">→ tenants</td></tr>
+        <tr><td>fabric_name</td><td class="type">text</td><td></td></tr>
+        <tr><td>fabric_code</td><td class="type">text</td><td></td></tr>
+        <tr><td>sub_name</td><td class="type">text</td><td></td></tr>
+        <tr><td>sub_code</td><td class="type">text</td><td></td></tr>
+        <tr><td>category</td><td class="type">text</td><td></td></tr>
+        <tr><td>sub_category</td><td class="type">text</td><td></td></tr>
+        <tr><td>color</td><td class="type">text</td><td></td></tr>
+        <tr><td>sub_color</td><td class="type">text</td><td></td></tr>
+        <tr><td>supplier_name</td><td class="type">text</td><td></td></tr>
+        <tr><td>supplier_code</td><td class="type">text</td><td></td></tr>
+        <tr><td>purchase_date</td><td class="type">date</td><td></td></tr>
+        <tr><td>received_date</td><td class="type">date</td><td></td></tr>
+        <tr><td>total_qty</td><td class="type">numeric</td><td>yards</td></tr>
+        <tr><td>available_qty</td><td class="type">numeric</td><td>computed</td></tr>
+        <tr><td>has_issue</td><td class="type">boolean</td><td></td></tr>
+        <tr><td>issue_qty</td><td class="type">numeric</td><td>null if no issue</td></tr>
+        <tr><td>issue_desc</td><td class="type">text</td><td></td></tr>
+        <tr><td>note</td><td class="type">text</td><td></td></tr>
+        <tr><td>order_type</td><td class="type">enum</td><td>readymade/ordinary</td></tr>
+        <tr><td>created_at</td><td class="type">timestamptz</td><td></td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="card-title" style="margin-bottom:.5rem">production_orders</div>
+        <table class="schema-table">
+          <tr><th>Column</th><th>Type</th><th>Note</th></tr>
+          <tr><td class="pk">id</td><td class="type">uuid PK</td><td></td></tr>
+          <tr><td>tenant_id</td><td class="type">uuid FK</td><td class="fk">→ tenants</td></tr>
+          <tr><td>fabric_id</td><td class="type">uuid FK</td><td class="fk">→ fabrics</td></tr>
+          <tr><td>order_type</td><td class="type">enum</td><td></td></tr>
+          <tr><td>total_fabric_qty</td><td class="type">numeric</td><td></td></tr>
+          <tr><td>status</td><td class="type">text</td><td></td></tr>
+          <tr><td>created_at</td><td class="type">timestamptz</td><td></td></tr>
+        </table>
+      </div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="card-title" style="margin-bottom:.5rem">production_assignments</div>
+        <table class="schema-table">
+          <tr><th>Column</th><th>Type</th><th>Note</th></tr>
+          <tr><td class="pk">id</td><td class="type">uuid PK</td><td></td></tr>
+          <tr><td>order_id</td><td class="type">uuid FK</td><td class="fk">→ production_orders</td></tr>
+          <tr><td>assignee_type</td><td class="type">enum</td><td>cutter/tailor/staff</td></tr>
+          <tr><td>assignee_id</td><td class="type">uuid</td><td></td></tr>
+          <tr><td>qty_assigned</td><td class="type">numeric</td><td></td></tr>
+          <tr><td>target_pieces</td><td class="type">integer</td><td></td></tr>
+          <tr><td>assigned_at</td><td class="type">timestamptz</td><td></td></tr>
+          <tr><td>delivered_qty</td><td class="type">integer</td><td></td></tr>
+          <tr><td>delivered_at</td><td class="type">timestamptz</td><td></td></tr>
+          <tr><td>product_id</td><td class="type">uuid FK</td><td class="fk">→ products</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:.5rem">qc_sessions + sales</div>
+        <table class="schema-table">
+          <tr><th>Table</th><th>Key fields</th></tr>
+          <tr><td>qc_sessions</td><td class="type">order_id, checker_id, start_at, complete_at, pass_qty, fail_qty, status</td></tr>
+          <tr><td>deliveries</td><td class="type">client_name, product_id, qty, delivery_date, alert_days, status</td></tr>
+          <tr><td>sales</td><td class="type">product_id, qty, unit_price, discount, total, payment_method, sold_at</td></tr>
+          <tr><td>inventory</td><td class="type">product_id, stock_qty, cost_price, sale_price, barcode, low_stock_threshold</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- TECH STACK -->
+<div class="section">
+  <div class="sec-title">Recommended Tech Stack</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:.75rem">Frontend (Web App)</div>
+      <div class="tech-row"><span class="tech-label">Framework</span><span class="tech-val">Next.js 14 (App Router)</span></div>
+      <div class="tech-row"><span class="tech-label">Styling</span><span class="tech-val">Tailwind CSS + shadcn/ui</span></div>
+      <div class="tech-row"><span class="tech-label">State</span><span class="tech-val">Zustand / React Query</span></div>
+      <div class="tech-row"><span class="tech-label">Barcode</span><span class="tech-val">react-barcode / quagga2</span></div>
+      <div class="tech-row"><span class="tech-label">Charts</span><span class="tech-val">Recharts</span></div>
+      <div class="tech-row"><span class="tech-label">PDF / Export</span><span class="tech-val">react-pdf / xlsx</span></div>
+      <div class="tech-row"><span class="tech-label">Search</span><span class="tech-val">Supabase full-text search</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:.75rem">Backend & Infrastructure</div>
+      <div class="tech-row"><span class="tech-label">Database</span><span class="tech-val">Supabase (PostgreSQL)</span></div>
+      <div class="tech-row"><span class="tech-label">Auth</span><span class="tech-val">Supabase Auth (JWT)</span></div>
+      <div class="tech-row"><span class="tech-label">File Storage</span><span class="tech-val">Supabase Storage (S3)</span></div>
+      <div class="tech-row"><span class="tech-label">API</span><span class="tech-val">Next.js API Routes + RLS</span></div>
+      <div class="tech-row"><span class="tech-label">Multi-tenant</span><span class="tech-val">Row Level Security (RLS)</span></div>
+      <div class="tech-row"><span class="tech-label">Email/SMS alerts</span><span class="tech-val">Resend + Twilio</span></div>
+      <div class="tech-row"><span class="tech-label">Hosting</span><span class="tech-val">Vercel (frontend)</span></div>
+      <div class="tech-row"><span class="tech-label">Domain</span><span class="tech-val">tenant.trackeverything.app</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- WEBSITE PAGES -->
+<div class="section">
+  <div class="sec-title">Marketing Website — trackeverything.app</div>
+  <div class="cards">
+    <div class="website-page">
+      <div class="website-page-title">Home (Landing page)</div>
+      <div class="website-page-desc">Hero: "Track Everything in Your Garments" · Feature highlights · Pricing CTA · Testimonials · Get started</div>
+    </div>
+    <div class="website-page">
+      <div class="website-page-title">Services</div>
+      <div class="website-page-desc">Garments Management SaaS (current). More solutions coming soon section.</div>
+    </div>
+    <div class="website-page">
+      <div class="website-page-title">Pricing</div>
+      <div class="website-page-desc">Monthly / Yearly / Unlimited packages. Feature comparison table. FAQ.</div>
+    </div>
+    <div class="website-page">
+      <div class="website-page-title">About Us</div>
+      <div class="website-page-desc">Mission, team, story. Why we built this for BD garments industry.</div>
+    </div>
+    <div class="website-page">
+      <div class="website-page-title">Contact Us</div>
+      <div class="website-page-desc">Form, phone, email, WhatsApp. Office address (optional).</div>
+    </div>
+    <div class="website-page">
+      <div class="website-page-title">Privacy Policy</div>
+      <div class="website-page-desc">Data usage, tenant data isolation, GDPR-style policy. Anti-piracy clause.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<div class="section">
+  <div class="sec-title">Subscription Pricing (BDT)</div>
+  <div class="three-col">
+    <div class="pricing-card">
+      <div class="price-label">Monthly</div>
+      <div class="price-amount">৳999</div>
+      <div class="price-period">per month</div>
+      <div class="price-features">
+        ✓ All 6 modules<br>
+        ✓ Unlimited staff<br>
+        ✓ Barcode + POS<br>
+        ✓ Reports & alerts<br>
+        ✓ Email support
+      </div>
+    </div>
+    <div class="pricing-card featured">
+      <div style="background:#E6F1FB;color:#0C447C;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:.4rem">Most Popular</div>
+      <div class="price-label">Yearly</div>
+      <div class="price-amount">৳10,000</div>
+      <div class="price-period">per year · save ৳1,988</div>
+      <div class="price-features">
+        ✓ Everything in Monthly<br>
+        ✓ Priority support<br>
+        ✓ Free onboarding<br>
+        ✓ Data backup guarantee
+      </div>
+    </div>
+    <div class="pricing-card">
+      <div class="price-label">Unlimited / Lifetime</div>
+      <div class="price-amount">৳30,000</div>
+      <div class="price-period">one-time payment</div>
+      <div class="price-features">
+        ✓ Everything in Yearly<br>
+        ✓ Lifetime access<br>
+        ✓ Free future features<br>
+        ✓ Dedicated support<br>
+        ✓ Custom branding
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FILE STRUCTURE -->
+<div class="section">
+  <div class="sec-title">Project File Structure (Next.js + Supabase)</div>
+  <div class="card" style="background:var(--color-background-secondary)">
+    <div class="card-body" style="font-family:var(--font-mono);font-size:11px;line-height:2;color:var(--color-text-primary)">
+      track-everything/<br>
+      &nbsp;├── app/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← Next.js App Router</span><br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;├── (marketing)/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← Website pages</span><br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── page.tsx &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← Home</span><br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── pricing/page.tsx<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── about/page.tsx<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── contact/page.tsx<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── privacy/page.tsx<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;├── (app)/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← SaaS app (auth-protected)</span><br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── dashboard/page.tsx<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── fabrics/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── masters/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── production/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── qc/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── delivery/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── sales/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;└── api/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← API Routes</span><br>
+      &nbsp;├── components/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← Shared UI components</span><br>
+      &nbsp;├── lib/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;├── supabase.ts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← Supabase client</span><br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;└── utils.ts<br>
+      &nbsp;├── supabase/<br>
+      &nbsp;│&nbsp;&nbsp;&nbsp;└── migrations/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← All DB schema files</span><br>
+      &nbsp;└── public/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← Logo, images</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CROSS-CUTTING -->
+<div class="section">
+  <div class="sec-title">Cross-cutting Features (all modules)</div>
+  <div class="cards">
+    <div class="card accent-green">
+      <div class="card-title">Universal Search</div>
+      <div class="card-body">Search fabrics, orders, staff, clients by name, code, date across all modules. Keyboard shortcut (Cmd+K).</div>
+    </div>
+    <div class="card accent-green">
+      <div class="card-title">Order Type Tag</div>
+      <div class="card-body">Every record tagged as Readymade or Ordinary. Filter by type in all list views.</div>
+    </div>
+    <div class="card accent-green">
+      <div class="card-title">Multi-device</div>
+      <div class="card-body">Responsive web app — works on desktop, tablet, mobile. PWA installable on phone.</div>
+    </div>
+    <div class="card accent-green">
+      <div class="card-title">Backup & Security</div>
+      <div class="card-body">Supabase daily backups. Row Level Security per tenant. Encrypted passwords. SSL.</div>
+    </div>
+    <div class="card accent-green">
+      <div class="card-title">Multi-tenant Branding</div>
+      <div class="card-body">Each factory uploads logo, sets brand color. Their workspace looks like their own product.</div>
+    </div>
+    <div class="card accent-green">
+      <div class="card-title">Audit Log</div>
+      <div class="card-body">Every create/update/delete logged with user + timestamp. Full traceability.</div>
+    </div>
+  </div>
+</div>
+
+</div>
